@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emily Ayleen Ruiz Terrones | Presentación Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #06B6D4 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--primary);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary); }
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #D1D5DB, transparent);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">E</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800">Emily Ruiz</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+
+                <a href="#presentacion" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Presentación</a>
+                <a href="Habilidades.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Habilidades</a>
+                <a href="Retos.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Retos</a>
+                <a href="Acciones.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Acciones</a>
+                <a href="Business.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Business</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 shadow-lg border-t">
+            <a href="#presentacion" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Presentación</a>
+            <a href="Habilidades.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Habilidades</a>
+            <a href="Retos.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Retos</a>
+            <a href="Acciones.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Acciones</a>
+            <a href="Business.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium">Business</a>
+        </div>
+    </nav>
+
+    <!-- Sección de Inicio -->
+    <section id="inicio" class="gradient-bg text-white min-h-screen flex items-center relative overflow-hidden">
+        <!-- Partículas de fondo -->
+        <div id="particles-container" class="absolute inset-0"></div>
+        
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="mb-2 text-indigo-200 font-medium">Hola, soy</div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4">Emily Ayleen <span class="text-yellow-300">Ruiz Terrones</span></h1>
+                    <div class="text-xl md:text-2xl mb-6 typewriter">Estudiante Universitaria & Futura Profesional</div>
+                    <p class="text-lg text-indigo-100 mb-8 max-w-lg">
+                        Comprometida con mi crecimiento personal y profesional, 
+                        desarrollando habilidades que me permiten enfrentar retos 
+                        y superarme constantemente.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#presentacion" class="bg-white text-indigo-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 shadow-lg flex items-center">
+                            <span>Conóceme más</span>
+                            <i class="fas fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="Habilidades.html" class="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition duration-300 flex items-center">
+                            <span>Mis Habilidades</span>
+                            <i class="fas fa-star ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+    <div class="relative">
+        <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl floating">
+            <!-- REEMPLAZA ESTE CONTENEDOR CON TU IMAGEN REAL -->
+            <img 
+                src="WhatsApp Image 2025-11-09 at 11.20.09 PM (1).jpeg" 
+                alt="Emily Ayleen Ruiz Terrones"
+                class="w-full h-full object-cover"
+            >
+        </div>
+        <div class="absolute -top-4 -right-4 bg-yellow-400 text-gray-800 px-4 py-2 rounded-full font-bold shadow-lg">
+            <i class="fas fa-star mr-2"></i>
+            Estudiante
+        </div>
+        <div class="absolute -bottom-4 -left-4 bg-green-500 text-white px-4 py-2 rounded-full font-bold shadow-lg">
+            <i class="fas fa-rocket mr-2"></i>
+            Proactiva
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#presentacion" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de Presentación Personal -->
+    <section id="presentacion" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-4">Presentación Personal</h2>
+            <div class="section-divider w-24 mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Texto de presentación -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-2xl shadow-md card-hover">
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-4 flex items-center">
+                            <i class="fas fa-user-graduate mr-3"></i>
+                            Sobre mí
+                        </h3>
+                        <p class="text-gray-700 mb-4 text-lg">
+                            Soy <span class="font-semibold text-indigo-600">Emily Ayleen Ruiz Terrones</span>, una estudiante universitaria comprometida con mi crecimiento personal y profesional. 
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            A lo largo de mi formación académica y experiencias personales, he desarrollado habilidades que me han permitido enfrentar diversos retos y superarme constantemente.
+                        </p>
+                        <p class="text-gray-700">
+                            Me considero una persona <span class="font-semibold">proactiva</span>, con capacidad de <span class="font-semibold">adaptación</span> y siempre dispuesta a aprender de cada experiencia. 
+                            Valoro el trabajo en equipo y creo firmemente en la importancia del equilibrio entre el desarrollo profesional y personal.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl shadow-md border border-gray-100 text-center card-hover">
+                            <div class="text-indigo-600 mb-2">
+                                <i class="fas fa-graduation-cap text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800">Formación</h4>
+                            <p class="text-sm text-gray-600 mt-1">Estudiante Universitaria</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md border border-gray-100 text-center card-hover">
+                            <div class="text-purple-600 mb-2">
+                                <i class="fas fa-bullseye text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800">Enfoque</h4>
+                            <p class="text-sm text-gray-600 mt-1">Desarrollo Personal</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md border border-gray-100 text-center card-hover">
+                            <div class="text-cyan-600 mb-2">
+                                <i class="fas fa-hands-helping text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800">Valores</h4>
+                            <p class="text-sm text-gray-600 mt-1">Integridad & Respeto</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md border border-gray-100 text-center card-hover">
+                            <div class="text-green-600 mb-2">
+                                <i class="fas fa-chart-line text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800">Objetivo</h4>
+                            <p class="text-sm text-gray-600 mt-1">Crecimiento Continuo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video de presentación -->
+                <div>
+    <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-2xl shadow-xl card-hover">
+        <h3 class="text-2xl font-semibold text-white mb-6 flex items-center">
+            <i class="fas fa-video mr-3"></i>
+            Mi video de presentación
+        </h3>
+        
+        <!-- CONTENEDOR DEL VIDEO REAL - REEMPLAZA ESTO -->
+        <div class="video-container mb-6 rounded-xl overflow-hidden">
+            <video 
+                id="mi-video-presentacion"
+                class="w-full h-full object-cover"
+                controls
+                preload="metadata"
+                poster="assets/video-preview.jpg" <!-- Opcional: imagen de portada -->
+            >
+                <!-- AGREGA TU VIDEO AQUÍ - ELIMINA LOS QUE NO USES -->
+                <source src="WhatsApp Video 2025-11-11 at 8.30.21 PM.mp4" type="video/mp4">
+                <source src="WhatsApp Video 2025-11-11 at 8.30.21 PM.mp4" type="video/webm">
+                
+                <!-- Mensaje si el navegador no soporta video -->
+                <div class="flex flex-col items-center justify-center h-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-8">
+                    <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                    <p class="text-lg font-semibold text-center">Tu navegador no soporta video</p>
+                    <p class="text-sm mt-2 text-center">
+                        Descarga el video 
+                        <a href="WhatsApp Video 2025-11-11 at 8.30.21 PM.mp4" class="underline font-semibold" download>
+                            aquí
+                        </a>
+                    </p>
+                </div>
+            </video>
+        </div>
+        <!-- FIN DEL CONTENEDOR DEL VIDEO -->
+        
+        <p class="text-gray-300 text-center">
+            En este video comparto más sobre mis intereses, valores y aspiraciones personales.
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Estilos para el video */
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* Relación 16:9 para video */
+    }
+    
+    .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+</style>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Autoliderazgo -->
+    <section id="autoliderazgo" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-4">Autoliderazgo y Valores</h2>
+            <div class="section-divider w-24 mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Claves de autoliderazgo -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border-t-4 border-indigo-500">
+                    <div class="text-indigo-500 mb-5 text-center">
+                        <i class="fas fa-bullseye text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-center mb-6 text-gray-800">Claves de Autoliderazgo</h3>
+                    <ul class="text-gray-700 space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-indigo-100 text-indigo-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold">Autoconocimiento:</span> Reconocer mis fortalezas y áreas de mejora me ha permitido enfocar mis esfuerzos de manera más efectiva.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-indigo-100 text-indigo-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold">Autodisciplina:</span> Mantener el enfoque en mis metas a pesar de los desafíos ha sido fundamental para mi desarrollo.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Valores -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border-t-4 border-purple-500">
+                    <div class="text-purple-500 mb-5 text-center">
+                        <i class="fas fa-heart text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-center mb-6 text-gray-800">Valores que Guían mi Conducta</h3>
+                    <ul class="text-gray-700 space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-purple-100 text-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold">Integridad:</span> Actuar con honestidad y coherencia en todas mis acciones.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-purple-100 text-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold">Respeto:</span> Valorar las diferencias y tratar a todos con consideración.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-purple-100 text-purple-600 rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="font-semibold">Responsabilidad:</span> Asumir las consecuencias de mis decisiones y acciones.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Personas influyentes -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border-t-4 border-cyan-500">
+                    <div class="text-cyan-500 mb-5 text-center">
+                        <i class="fas fa-users text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-center mb-6 text-gray-800">Personas que han Influido en Mi Desarrollo</h3>
+                    <ul class="text-gray-700 space-y-5">
+                        <li>
+                            <div class="font-semibold text-lg text-cyan-600">Mi madre</div>
+                            <p>Su ejemplo de perseverancia y amor incondicional ha sido mi mayor inspiración.</p>
+                        </li>
+                        <li>
+                            <div class="font-semibold text-lg text-cyan-600">Mi profesora de literatura</div>
+                            <p>Quien despertó en mí el amor por el aprendizaje y la curiosidad intelectual.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enlaces a otras páginas -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Explora Mi Proyecto Personal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="Habilidades.html" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <i class="fas fa-star text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Habilidades</h3>
+                    <p class="text-indigo-100">Descubre mis habilidades desarrolladas</p>
+                </a>
+                <a href="Retos.html" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <i class="fas fa-flag text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Retos</h3>
+                    <p class="text-cyan-100">Conoce mis desafíos y superaciones</p>
+                </a>
+                <a href="Acciones.html" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <i class="fas fa-bullseye text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Acciones</h3>
+                    <p class="text-green-100">Mis planes y acciones concretas</p>
+                </a>
+                <a href="Business.html" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <i class="fas fa-chart-line text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Business</h3>
+                    <p class="text-purple-100">Mi modelo canvas personal</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">Emily Ayleen Ruiz Terrones</h3>
+                    <p class="text-gray-400">Desarrollo personal y profesional</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Emily Ayleen Ruiz Terrones. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación de partículas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const opacity = Math.random() * 0.3 + 0.1;
+                particle.style.opacity = opacity;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Inicializar partículas cuando la página cargue
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Animación de aparición al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animación
+            const elementsToAnimate = document.querySelectorAll('.card-hover');
+            elementsToAnimate.forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition', 'duration-700');
+                observer.observe(el);
+            });
+        });
+
+        // Simular reproducción de video
+        document.getElementById('play-video-btn').addEventListener('click', function() {
+            alert('En una implementación real, aquí se reproduciría tu video de presentación. Puedes reemplazar este recuadro con un reproductor de video real.');
+        });
+    </script>
+</body>
+</html>

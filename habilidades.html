@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilidades | Emily Ayleen Ruiz Terrones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #06B6D4 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #E5E7EB;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .skill-card:hover .progress-fill {
+            transform: scaleX(1.05);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #D1D5DB, transparent);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">E</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800">Emily Ruiz</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+    
+                <a href="index.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Presentación</a>
+                <a href="Retos.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Retos</a>
+                <a href="Acciones.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Acciones</a>
+                <a href="Business.html" lass="nav-link text-gray-600 hover:text-indigo-600 font-medium">Business Canva</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 shadow-lg border-t">
+            <a href="index.html#presentacion" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Presentación</a>
+
+            <a href="Retos.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Retos</a>
+            <a href="Acciones.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium">Acciones</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">Mis Habilidades</h1>
+            <p class="text-xl text-indigo-100 max-w-2xl mx-auto">
+                Desarrollo constante de competencias que me permiten enfrentar retos 
+                y contribuir a mi crecimiento personal y profesional
+            </p>
+        </div>
+    </header>
+
+    <!-- Habilidades Personales -->
+    <section id="personales" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Habilidades Personales</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Competencias que he desarrollado para el autoconocimiento, 
+                    gestión personal y adaptación a diferentes situaciones
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gestión del Tiempo -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-clock text-2xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Gestión del Tiempo</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-indigo-600">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-indigo-500" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        He aprendido a organizar mis actividades de manera eficiente, 
+                        priorizando tareas importantes y estableciendo plazos realistas.
+                    </p>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <p class="text-indigo-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha permitido equilibrar mis estudios 
+                            con actividades personales, reduciendo el estrés y aumentando mi productividad.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Resiliencia -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-seedling text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Resiliencia</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-green-600">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-green-500" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Ante las dificultades, mantengo una actitud positiva y busco soluciones 
+                        creativas, aprendiendo de cada experiencia.
+                    </p>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <p class="text-green-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha ayudado a superar momentos 
+                            desafiantes en mis estudios y a desarrollar una mentalidad de crecimiento.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Aprendizaje Continuo -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-graduation-cap text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Aprendizaje Continuo</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-blue-600">95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-blue-500" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Siempre busco oportunidades para adquirir nuevos conocimientos 
+                        y habilidades, manteniendo una mentalidad curiosa y abierta.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <p class="text-blue-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha permitido adaptarme 
+                            rápidamente a nuevos entornos y mantener mi desarrollo profesional actualizado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades Sociales -->
+    <section id="sociales" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Habilidades Sociales</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Competencias para interactuar efectivamente con otras personas, 
+                    construir relaciones positivas y trabajar en equipo
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Comunicación Asertiva -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-comments text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Comunicación Asertiva</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-purple-600">88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-purple-500" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Expreso mis ideas con claridad y respeto, considerando las perspectivas 
+                        de los demás y manteniendo un diálogo constructivo.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <p class="text-purple-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha permitido resolver 
+                            conflictos de manera efectiva y construir relaciones basadas 
+                            en el respeto mutuo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Trabajo en Equipo -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-cyan-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Trabajo en Equipo</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-cyan-600">92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-cyan-500" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Colaboro efectivamente en grupos diversos, valorando las contribuciones 
+                        de cada miembro y fomentando un ambiente de cooperación.
+                    </p>
+                    <div class="bg-cyan-50 p-4 rounded-lg">
+                        <p class="text-cyan-700 text-sm">
+                            <strong>Aporte personal:</strong> He logrado mejores resultados 
+                            en proyectos académicos y he aprendido de las fortalezas de mis compañeros.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Empatía -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-heart text-2xl text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Empatía</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-pink-600">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-pink-500" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Comprendo y valoro los sentimientos y perspectivas de otras personas, 
+                        mostrando sensibilidad hacia sus experiencias y necesidades.
+                    </p>
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <p class="text-pink-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha permitido establecer 
+                            conexiones más profundas con las personas y crear un ambiente 
+                            de confianza en mis relaciones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades Directivas -->
+    <section id="directivas" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Habilidades Directivas</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Competencias para liderar, planificar y gestionar proyectos, 
+                    tomando decisiones efectivas y motivando a otros
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Toma de Decisiones -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chess-queen text-2xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Toma de Decisiones</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-orange-600">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-orange-500" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Analizo situaciones complejas y tomo decisiones informadas 
+                        considerando diferentes factores y posibles consecuencias.
+                    </p>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <p class="text-orange-700 text-sm">
+                            <strong>Aporte personal:</strong> Me ha permitido enfrentar 
+                            situaciones académicas desafiantes con mayor confianza y criterio.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Planificación Estratégica -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-route text-2xl text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Planificación Estratégica</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-teal-600">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-teal-500" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Defino objetivos claros y establezco planes de acción detallados 
+                        para alcanzarlos, anticipando posibles obstáculos.
+                    </p>
+                    <div class="bg-teal-50 p-4 rounded-lg">
+                        <p class="text-teal-700 text-sm">
+                            <strong>Aporte personal:</strong> He logrado organizar mis 
+                            metas académicas de manera más efectiva, alcanzando mejores resultados.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Delegación Efectiva -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Delegación Efectiva</h3>
+                    </div>
+                    <div class="skill-card mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Nivel de dominio</span>
+                            <span class="font-bold text-red-600">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-red-500" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Identifico las fortalezas de los miembros del equipo y asigno 
+                        responsabilidades adecuadas, fomentando la autonomía.
+                    </p>
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <p class="text-red-700 text-sm">
+                            <strong>Aporte personal:</strong> En trabajos grupales, 
+                            he podido distribuir tareas de manera más equitativa y eficiente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resumen de Habilidades -->
+    <section class="py-16 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Resumen de Mi Desarrollo</h2>
+                <p class="text-indigo-100 text-lg max-w-2xl mx-auto">
+                    Estas habilidades han sido fundamentales para mi crecimiento personal 
+                    y me han preparado para enfrentar los desafíos profesionales del futuro
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl">
+                    <div class="text-4xl font-bold mb-2">8+</div>
+                    <div class="text-indigo-100">Habilidades Desarrolladas</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl">
+                    <div class="text-4xl font-bold mb-2">85%</div>
+                    <div class="text-indigo-100">Promedio de Dominio</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl">
+                    <div class="text-4xl font-bold mb-2">3</div>
+                    <div class="text-indigo-100">Áreas de Competencia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación entre páginas -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="index.html" class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center group">
+                    <i class="fas fa-arrow-left text-2xl text-indigo-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Volver al Inicio</h3>
+                    <p class="text-gray-600">Regresar a mi presentación principal</p>
+                </a>
+                <a href="Retos.html" class="bg-gradient-to-r from-cyan-500 to-blue-600 p-6 rounded-2xl shadow-lg card-hover text-center group text-white">
+                    <i class="fas fa-arrow-right text-2xl mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-semibold mb-2">Mis Retos</h3>
+                    <p class="text-cyan-100">Conoce mis desafíos y superaciones</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">Emily Ayleen Ruiz Terrones</h3>
+                    <p class="text-gray-400">Desarrollo personal y profesional</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Emily Ayleen Ruiz Terrones. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación de aparición al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animación
+            const elementsToAnimate = document.querySelectorAll('.card-hover');
+            elementsToAnimate.forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition', 'duration-700');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

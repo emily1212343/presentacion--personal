@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Canvas - Emily Ayleen Ruiz Terrones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #06B6D4 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #D1D5DB, transparent);
+        }
+        
+        /* Canvas Grid Styles */
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            grid-template-rows: auto auto auto;
+            gap: 12px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .canvas-item {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            background: white;
+            min-height: 180px;
+        }
+        
+        .canvas-item h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid;
+            padding-bottom: 4px;
+        }
+        
+        /* Specific canvas sections */
+        .key_partners {
+            grid-column: 1;
+            grid-row: 1;
+            border-color: #3B82F6;
+        }
+        
+        .key_partners h3 {
+            border-color: #3B82F6;
+            color: #3B82F6;
+        }
+        
+        .key_activities {
+            grid-column: 2;
+            grid-row: 1;
+            border-color: #10B981;
+        }
+        
+        .key_activities h3 {
+            border-color: #10B981;
+            color: #10B981;
+        }
+        
+        .value_propositions {
+            grid-column: 3;
+            grid-row: 1;
+            border-color: #8B5CF6;
+        }
+        
+        .value_propositions h3 {
+            border-color: #8B5CF6;
+            color: #8B5CF6;
+        }
+        
+        .customer_relationships {
+            grid-column: 1;
+            grid-row: 2;
+            border-color: #F59E0B;
+        }
+        
+        .customer_relationships h3 {
+            border-color: #F59E0B;
+            color: #F59E0B;
+        }
+        
+        .customer_segments {
+            grid-column: 2;
+            grid-row: 2;
+            border-color: #EF4444;
+        }
+        
+        .customer_segments h3 {
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+        
+        .key_resources {
+            grid-column: 3;
+            grid-row: 2;
+            border-color: #06B6D4;
+        }
+        
+        .key_resources h3 {
+            border-color: #06B6D4;
+            color: #06B6D4;
+        }
+        
+        .channels {
+            grid-column: 1;
+            grid-row: 3;
+            border-color: #84CC16;
+        }
+        
+        .channels h3 {
+            border-color: #84CC16;
+            color: #84CC16;
+        }
+        
+        .cost_structure {
+            grid-column: 2;
+            grid-row: 3;
+            border-color: #F97316;
+        }
+        
+        .cost_structure h3 {
+            border-color: #F97316;
+            color: #F97316;
+        }
+        
+        .revenue_streams {
+            grid-column: 3;
+            grid-row: 3;
+            border-color: #EC4899;
+        }
+        
+        .revenue_streams h3 {
+            border-color: #EC4899;
+            color: #EC4899;
+        }
+        
+        .canvas-content {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #4B5563;
+        }
+        
+        .canvas-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .canvas-content li {
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+        }
+        
+        .canvas-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: inherit;
+        }
+        
+        @media (max-width: 768px) {
+            .canvas-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(9, auto);
+            }
+            
+            .canvas-item {
+                grid-column: 1 !important;
+            }
+            
+            .key_partners { grid-row: 1; }
+            .key_activities { grid-row: 2; }
+            .value_propositions { grid-row: 3; }
+            .customer_relationships { grid-row: 4; }
+            .customer_segments { grid-row: 5; }
+            .key_resources { grid-row: 6; }
+            .channels { grid-row: 7; }
+            .cost_structure { grid-row: 8; }
+            .revenue_streams { grid-row: 9; }
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .flow-step {
+            position: relative;
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .flow-step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .flow-step:not(:last-child)::after {
+                content: "↓";
+                right: 50%;
+                top: auto;
+                bottom: -20px;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">E</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800">Emily Ruiz</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Presentacion</a>
+                <a href="Habilidades.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Habilidades</a>
+                <a href="Retos.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Retos</a>
+                <a href="Acciones.html" class="nav-link text-gray-600 hover:text-indigo-600 font-medium">Acciones</a>
+
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 shadow-lg border-t">
+            <a href="index.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Inicio</a>
+            <a href="Habilidades.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Habilidades</a>
+            <a href="Retos.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Retos</a>
+            <a href="Acciones.html" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Acciones</a>
+            <a href="#canvas" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium border-b border-gray-100">Canvas</a>
+            <a href="#video" class="block py-3 text-gray-600 hover:text-indigo-600 font-medium">Video</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">Business Model Canvas</h1>
+            <p class="text-xl text-indigo-100 max-w-2xl mx-auto">
+                Emily Ayleen Ruiz Terrones - Estudiante Universitaria
+            </p>
+        </div>
+    </header>
+
+    <!-- Canvas Personal -->
+    <section id="canvas" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Mi Business Model Canvas</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Un modelo visual que describe cómo creo, entrego y capturo valor 
+                    en mi desarrollo personal y profesional
+                </p>
+            </div>
+
+            <div class="canvas-grid">
+                <!-- Socios Clave -->
+                <div class="canvas-item key_partners">
+                    <h3>1. Socios Clave</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Familia (padres): Apoyo emocional y consejos</li>
+                            <li>Amigos: Motivación y compañía</li>
+                            <li>Compañeros de Universidad: Colaboración académica</li>
+                            <li>Profesores: Guía y mentoría</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Actividades Clave -->
+                <div class="canvas-item key_activities">
+                    <h3>2. Actividades Clave</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Brindar apoyo emocional y escuchar a los demás</li>
+                            <li>Colaborar activamente en grupos de estudio</li>
+                            <li>Participar en actividades de unión y compañerismo</li>
+                            <li>Fortalecer autoconfianza y mantener enfoque en metas</li>
+                            <li>Practicar baile y música como equilibrio personal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Propuesta de Valor -->
+                <div class="canvas-item value_propositions">
+                    <h3>3. Propuesta de Valor</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Apoyo Emocional Confiable</li>
+                            <li>Colaboración Académica Efectiva</li>
+                            <li>Actitud Positiva Constante</li>
+                            <li>Determinación y Resiliencia</li>
+                            <li>Empatía y Comprensión</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Relación con Clientes -->
+                <div class="canvas-item customer_relationships">
+                    <h3>4. Relación con Clientes</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Apoyo personalizado y empático</li>
+                            <li>Colaboración en grupo cercana</li>
+                            <li>Fomento de comunidad y compañerismo</li>
+                            <li>Comunicación constante y honesta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Segmentos de Clientes -->
+                <div class="canvas-item customer_segments">
+                    <h3>5. Segmentos de Clientes</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Compañeros de Universidad</li>
+                            <li>Amigos y personas cercanas</li>
+                            <li>Profesores y mentores</li>
+                            <li>Futuros empleadores o socios</li>
+                            <li>Comunidad universitaria en general</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recursos Clave -->
+                <div class="canvas-item key_resources">
+                    <h3>6. Recursos Clave</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Cualidades personales: Empatía, constancia, optimismo</li>
+                            <li>Red de apoyo: Familia y amigos</li>
+                            <li>Confianza en sí misma</li>
+                            <li>Habilidades: Baile y música como equilibrio</li>
+                            <li>Educación universitaria en progreso</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Canales -->
+                <div class="canvas-item channels">
+                    <h3>7. Canales</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Redes sociales: WhatsApp, Instagram, Facebook</li>
+                            <li>Entorno universitario presencial</li>
+                            <li>Recomendación personal</li>
+                            <li>Participación en actividades grupales</li>
+                            <li>Comunicación directa y personal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Estructura de Costos -->
+                <div class="canvas-item cost_structure">
+                    <h3>8. Estructura de Costos</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Tiempo y energía emocional invertidos</li>
+                            <li>Esfuerzo en mantener la autoconfianza</li>
+                            <li>Enfoque y disciplina constante</li>
+                            <li>Rodearse de personas positivas</li>
+                            <li>Balance entre vida académica y personal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Fuentes de Ingreso -->
+                <div class="canvas-item revenue_streams">
+                    <h3>9. Fuentes de Ingreso</h3>
+                    <div class="canvas-content">
+                        <ul>
+                            <li>Satisfacción personal y crecimiento</li>
+                            <li>Relaciones significativas y duraderas</li>
+                            <li>Experiencia y aprendizaje continuo</li>
+                            <li>Avance hacia metas personales y académicas</li>
+                            <li>Desarrollo de habilidades profesionales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flujo de Valor -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Flujo de Valor Personal</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="flow-step card-hover">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-sign-in-alt text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">🔹 ENTRADAS</h3>
+                    <div class="space-y-2">
+                        <p class="text-gray-600">Apoyo familiar incondicional</p>
+                        <p class="text-gray-600">Amistades positivas y genuinas</p>
+                        <p class="text-gray-600">Educación universitaria de calidad</p>
+                        <p class="text-gray-600">Experiencias de vida enriquecedoras</p>
+                    </div>
+                </div>
+
+                <div class="flow-step card-hover">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cogs text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">🔹 ACTIVIDADES</h3>
+                    <div class="space-y-2">
+                        <p class="text-gray-600">Escuchar activamente</p>
+                        <p class="text-gray-600">Colaborar constructivamente</p>
+                        <p class="text-gray-600">Motivar e inspirar</p>
+                        <p class="text-gray-600">Bailar (equilibrio personal)</p>
+                        <p class="text-gray-600">Estudiar y aprender</p>
+                    </div>
+                </div>
+
+                <div class="flow-step card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">🔹 RESULTADOS</h3>
+                    <div class="space-y-2">
+                        <p class="text-gray-600">Crecimiento personal integral</p>
+                        <p class="text-gray-600">Relaciones sólidas y significativas</p>
+                        <p class="text-gray-600">Éxito académico continuo</p>
+                        <p class="text-gray-600">Bienestar emocional y equilibrio</p>
+                        <p class="text-gray-600">Preparación para el futuro profesional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <!-- Video Explicativo -->
+<section id="video" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Explicación de Mi Canvas Personal</h2>
+            <div class="section-divider w-24 mx-auto mb-6"></div>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                En este video explico detalladamente cada componente de mi Business Model Canvas 
+                y cómo representa mi desarrollo personal y profesional
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-2xl shadow-xl">
+                <!-- CONTENEDOR DEL VIDEO REAL - AQUÍ VA TU VIDEO -->
+                <div class="video-container mb-6 rounded-xl overflow-hidden">
+                    <video 
+                        id="business-video"
+                        class="w-full h-full object-cover"
+                        controls
+                        preload="metadata"
+                        poster="assets/business-canvas-preview.jpg"
+                    >
+                        <!-- AGREGA TU VIDEO AQUÍ -->
+                        <source src="WhatsApp Video 2025-11-11 at 8.30.40 PM.mp4" type="video/mp4">
+                        <source src="WhatsApp Video 2025-11-11 at 8.30.40 PM.mp4" type="video/webm">
+                        
+                        <!-- Mensaje si el navegador no soporta video -->
+                        <div class="flex flex-col items-center justify-center h-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-8">
+                            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                            <p class="text-lg font-semibold text-center">Tu navegador no soporta video</p>
+                            <p class="text-sm mt-2 text-center">
+                                Descarga el video 
+                                <a href="WhatsApp Video 2025-11-11 at 8.30.40 PM.mp4" class="underline font-semibold" download>
+                                    aquí
+                                </a>
+                            </p>
+                        </div>
+                    </video>
+                </div>
+                <!-- FIN DEL CONTENEDOR DEL VIDEO -->
+                
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-white mb-4">¿Qué Incluye Mi Explicación?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white/80">
+                        <div class="text-center">
+                            <i class="fas fa-lightbulb text-xl mb-2"></i>
+                            <p>Mi propuesta de valor única</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-users text-xl mb-2"></i>
+                            <p>Relaciones clave y colaboraciones</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-chart-line text-xl mb-2"></i>
+                            <p>Metas de desarrollo personal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Estilos para el video */
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* Relación 16:9 para video */
+    }
+    
+    .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+</style>
+
+    <!-- Resumen Final -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Mi Propósito y Visión</h2>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Mi <strong>Business Model Canvas</strong> refleja mi compromiso con el crecimiento continuo 
+                        y mi capacidad para crear valor a través de relaciones genuinas, colaboración efectiva 
+                        y una actitud positiva constante. Busco contribuir positivamente a mi comunidad 
+                        académica mientras desarrollo las habilidades necesarias para mi futuro profesional.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full font-semibold text-sm">Empatía</span>
+                        <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-semibold text-sm">Colaboración</span>
+                        <span class="px-4 py-2 bg-purple-100 text-purple-800 rounded-full font-semibold text-sm">Resiliencia</span>
+                        <span class="px-4 py-2 bg-cyan-100 text-cyan-800 rounded-full font-semibold text-sm">Crecimiento</span>
+                        <span class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-full font-semibold text-sm">Positivismo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación entre páginas -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="Acciones.html" class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center group border border-gray-100">
+                    <i class="fas fa-arrow-left text-2xl text-indigo-600 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Plan de Acción</h3>
+                    <p class="text-gray-600">Volver a mis acciones específicas</p>
+                </a>
+                <a href="index.html" class="bg-gradient-to-r from-indigo-500 to-purple-600 p-6 rounded-2xl shadow-lg card-hover text-center group text-white">
+                    <i class="fas fa-home text-2xl mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-semibold mb-2">Página Principal</h3>
+                    <p class="text-indigo-100">Volver al inicio de mi portfolio</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">Emily Ayleen Ruiz Terrones</h3>
+                    <p class="text-gray-400">Desarrollo personal y profesional</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Emily Ayleen Ruiz Terrones. Business Model Canvas - Ciclo IV</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación de aparición al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animación
+            const elementsToAnimate = document.querySelectorAll('.canvas-item, .card-hover, .flow-step');
+            elementsToAnimate.forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition', 'duration-700');
+                observer.observe(el);
+            });
+        });
+
+        // Simular reproducción de video
+        document.getElementById('play-business-video').addEventListener('click', function() {
+            alert('En una implementación real, aquí se reproduciría tu video explicando tu Business Model Canvas.');
+        });
+    </script>
+</body>
+</html>
